@@ -1,0 +1,55 @@
+# ============================================================
+# docker-compose.yml — Orchestration du chatbot universitaire
+# 3 services : serveur Rasa, serveur d'actions, interface web
+# ============================================================
+
+services:
+  # ---------- 1) Moteur conversationnel Rasa ----------
+  rasa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rasa-server
+    ports:
+      - "5005:5005"
+    networks:
+      - chatbot-net
+    depends_on:
+      - action-server
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5005/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ---------- 2) Serveur d'actions personnalisées ----------
+  action-server:
+    build:
+      context: ./actions
+      dockerfile: Dockerfile
+    container_name: rasa-actions
+    ports:
+      - "5055:5055"
+    networks:
+      - chatbot-net
+    restart: unless-stopped
+
+  # ---------- 3) Interface web (Nginx) ----------
+  web:
+    image: nginx:1.25-alpine
+    container_name: chatbot-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./webchat:/usr/share/nginx/html:ro
+    networks:
+      - chatbot-net
+    depends_on:
+      - rasa
+    restart: unless-stopped
+
+# Réseau interne isolé : les conteneurs communiquent par leur nom
+networks:
+  chatbot-net:
+    driver: bridge

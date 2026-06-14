@@ -1,0 +1,130 @@
+version: "3.1"
+
+nlu:
+  - intent: saluer
+    examples: |
+      - bonjour
+      - salut
+      - bonsoir
+      - hello
+      - coucou
+      - salam
+      - bonjour, j'ai besoin d'aide
+
+  - intent: au_revoir
+    examples: |
+      - au revoir
+      - à bientôt
+      - bye
+      - bonne journée
+      - merci, au revoir
+      - à plus tard
+
+  - intent: remercier
+    examples: |
+      - merci
+      - merci beaucoup
+      - c'est gentil, merci
+      - parfait, merci
+      - super merci
+
+  - intent: affirmer
+    examples: |
+      - oui
+      - oui bien sûr
+      - exactement
+      - d'accord
+      - tout à fait
+
+  - intent: nier
+    examples: |
+      - non
+      - non merci
+      - pas du tout
+      - je ne pense pas
+      - jamais
+
+  - intent: bot_challenge
+    examples: |
+      - es-tu un robot ?
+      - est-ce que je parle à un humain ?
+      - qui es-tu ?
+      - tu es un bot ?
+      - es-tu une intelligence artificielle ?
+
+  - intent: demande_inscription
+    examples: |
+      - comment s'inscrire à l'université ?
+      - quelles sont les étapes d'inscription ?
+      - je veux m'inscrire, comment faire ?
+      - quels documents pour l'inscription ?
+      - quelle est la date limite d'inscription ?
+      - procédure de préinscription en ligne
+      - comment faire une réinscription ?
+
+  - intent: demande_filieres
+    examples: |
+      - quelles filières proposez-vous ?
+      - donnez-moi des informations sur la filière [informatique](filiere)
+      - je veux des détails sur la licence en [mathématiques](filiere)
+      - parlez-moi de la filière [économie](filiere)
+      - quels sont les masters disponibles ?
+      - informations sur la filière [physique](filiere)
+      - est-ce qu'il y a une filière [droit](filiere) ?
+
+  - intent: demande_horaires
+    examples: |
+      - quels sont les horaires des cours ?
+      - à quelle heure ouvre l'administration ?
+      - quand commence le semestre ?
+      - quel est l'emploi du temps ?
+      - horaires d'ouverture de la scolarité
+      - à quelle heure ferme le campus ?
+
+  - intent: demande_frais
+    examples: |
+      - quels sont les frais d'inscription ?
+      - combien coûte l'inscription ?
+      - y a-t-il des frais de scolarité ?
+      - prix de la formation
+      - est-ce que l'université est payante ?
+
+  - intent: demande_bourse
+    examples: |
+      - comment obtenir une bourse ?
+      - quelles sont les conditions pour la bourse ?
+      - je veux demander une bourse d'études
+      - quand déposer le dossier de bourse ?
+      - aide financière pour les étudiants
+
+  - intent: demande_bibliotheque
+    examples: |
+      - quels sont les horaires de la bibliothèque ?
+      - comment emprunter un livre ?
+      - où se trouve la bibliothèque ?
+      - combien de livres puis-je emprunter ?
+      - la bibliothèque est-elle ouverte le samedi ?
+
+  - intent: demande_examens
+    examples: |
+      - quand auront lieu les examens ?
+      - quel est le calendrier des examens ?
+      - quand sort le planning des contrôles ?
+      - comment se passe le rattrapage ?
+      - dates des examens du semestre
+
+  - intent: demande_contact
+    examples: |
+      - comment contacter l'administration ?
+      - quel est le numéro de téléphone de la scolarité ?
+      - quelle est l'adresse email de l'université ?
+      - où se trouve le bureau de la scolarité ?
+      - comment joindre le service des étudiants ?
+  - intent: hors_sujet
+    examples: |
+      - quelle est ta couleur préférée ?
+      - quel temps fait-il aujourd'hui ?
+      - raconte-moi une blague
+      - quel est le score du match ?
+      - donne-moi une recette de cuisine
+      - quel âge as-tu ?

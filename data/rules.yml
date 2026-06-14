@@ -1,0 +1,71 @@
+version: "3.1"
+
+rules:
+  - rule: repondre au salut
+    steps:
+      - intent: saluer
+      - action: utter_saluer
+
+  - rule: dire au revoir
+    steps:
+      - intent: au_revoir
+      - action: utter_au_revoir
+
+  - rule: repondre au remerciement
+    steps:
+      - intent: remercier
+      - action: utter_remercier
+
+  - rule: s'identifier comme bot
+    steps:
+      - intent: bot_challenge
+      - action: utter_bot_challenge
+
+  - rule: repondre sur l'inscription
+    steps:
+      - intent: demande_inscription
+      - action: utter_inscription
+
+  - rule: repondre sur les horaires
+    steps:
+      - intent: demande_horaires
+      - action: utter_horaires
+
+  - rule: repondre sur les frais
+    steps:
+      - intent: demande_frais
+      - action: utter_frais
+
+  - rule: repondre sur les bourses
+    steps:
+      - intent: demande_bourse
+      - action: utter_bourse
+
+  - rule: repondre sur la bibliotheque
+    steps:
+      - intent: demande_bibliotheque
+      - action: utter_bibliotheque
+
+  - rule: repondre sur les examens
+    steps:
+      - intent: demande_examens
+      - action: utter_examens
+
+  - rule: repondre sur les contacts
+    steps:
+      - intent: demande_contact
+      - action: utter_contact
+
+  - rule: repondre sur les filieres
+    steps:
+      - intent: demande_filieres
+      - action: action_info_filiere
+
+  - rule: reponse par defaut si incomprehension
+    steps:
+      - intent: nlu_fallback
+      - action: utter_default
+  - rule: rediriger les questions hors sujet
+    steps:
+      - intent: hors_sujet
+      - action: utter_default

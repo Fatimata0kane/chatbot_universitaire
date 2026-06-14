@@ -1,0 +1,79 @@
+version: "3.1"
+
+intents:
+  - saluer
+  - au_revoir
+  - remercier
+  - affirmer
+  - nier
+  - bot_challenge
+  - demande_inscription
+  - demande_filieres
+  - demande_horaires
+  - demande_frais
+  - demande_bourse
+  - demande_bibliotheque
+  - demande_examens
+  - demande_contact
+  - hors_sujet
+
+entities:
+  - filiere
+
+slots:
+  filiere:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: filiere
+
+responses:
+  utter_saluer:
+    - text: "Bonjour ! 👋 Je suis UnivBot, l'assistant virtuel des services universitaires. Comment puis-je vous aider ? (inscription, filières, bourses, bibliothèque, examens...)"
+
+  utter_au_revoir:
+    - text: "Au revoir et bonne journée ! N'hésitez pas à revenir si vous avez d'autres questions. 🎓"
+
+  utter_remercier:
+    - text: "Avec plaisir ! Y a-t-il autre chose que je puisse faire pour vous ?"
+
+  utter_bot_challenge:
+    - text: "Je suis UnivBot, un chatbot développé avec Rasa pour assister les étudiants dans leurs démarches universitaires."
+
+  utter_inscription:
+    - text: "📋 Pour vous inscrire : 1) Préinscription en ligne sur le portail de l'université, 2) Dépôt du dossier (baccalauréat, CIN, 2 photos, fiche de préinscription) au service de la scolarité, 3) Validation et récupération de la carte d'étudiant. La date limite d'inscription est fixée au 15 septembre."
+
+  utter_filieres:
+    - text: "🎓 Nos filières principales : Informatique, Mathématiques, Physique, Économie et Gestion, Droit, Biologie. Nous proposons aussi des masters spécialisés (Data Science, Finance, Génie Logiciel). Souhaitez-vous des détails sur une filière précise ?"
+
+  utter_horaires:
+    - text: "🕐 Les cours se déroulent de 8h30 à 18h30 du lundi au vendredi. L'administration est ouverte de 9h00 à 16h00. Le semestre d'automne commence début septembre et celui du printemps début février."
+
+  utter_frais:
+    - text: "💰 L'inscription dans les établissements publics est gratuite. Seuls des frais de dossier d'environ 100 DH sont demandés (assurance et carte d'étudiant). Les formations continues et certains masters spécialisés sont payants."
+
+  utter_bourse:
+    - text: "🎯 Pour obtenir une bourse : déposez votre demande sur le portail national des bourses avant le 30 septembre, avec les justificatifs de revenus des parents. La bourse est attribuée selon des critères sociaux et est versée chaque trimestre."
+
+  utter_bibliotheque:
+    - text: "📚 La bibliothèque universitaire est ouverte du lundi au vendredi de 8h30 à 20h00 et le samedi de 9h00 à 13h00. Vous pouvez emprunter jusqu'à 3 livres pour une durée de 14 jours avec votre carte d'étudiant."
+
+  utter_examens:
+    - text: "📝 Les examens du semestre d'automne ont lieu en janvier, ceux du printemps en mai. La session de rattrapage est organisée en juillet. Le planning détaillé est affiché sur le portail étudiant 2 semaines avant chaque session."
+
+  utter_contact:
+    - text: "📞 Service de la scolarité : 05 39 XX XX XX | ✉️ scolarite@universite.ma | 📍 Bureau 12, bâtiment administratif, ouvert de 9h00 à 16h00."
+
+  utter_hors_sujet:
+    - text: "Désolé, je n'ai pas bien compris votre question. 🤔 Pouvez-vous reformuler ? Je peux vous renseigner sur : l'inscription, les filières, les horaires, les frais, les bourses, la bibliothèque, les examens et les contacts."
+
+  utter_default:
+    - text: "Désolé, je n'ai pas bien compris votre question. 🤔 Pouvez-vous reformuler ? Je peux vous renseigner sur : l'inscription, les filières, les horaires, les frais, les bourses, la bibliothèque, les examens et les contacts."
+
+actions:
+  - action_info_filiere
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
